@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Demo Site</title>
+</head>
+
+<body>
+    <h1>Checkout Demo</h1>
+    <button id="pay-btn"
+        style="padding: 10px 20px; font-size: 16px; background-color: #4F46E5; color: white; border: none; cursor: pointer;">
+        Pay $100
+    </button>
+    <div id="status" style="margin-top: 20px;"></div>
+
+    <script src="sdk.js"></script>
+    <script>
+        const gateway = new window.PartnrGateway({
+            merchantId: '123e4567-e89b-12d3-a456-426614174000',
+            apiUrl: 'http://localhost:8000'
+        });
+
+        document.getElementById('pay-btn').addEventListener('click', async () => {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerText = 'Processing...';
+
+            try {
+                const res = await gateway.pay(100.00, 'USD');
+                statusDiv.innerText = `Payment Initiated! Job ID: ${res.jobId}`;
+            } catch (e) {
+                statusDiv.innerText = 'Error processing payment. Check console.';
+            }
+        });
+    </script>
+</body>
+
+</html>

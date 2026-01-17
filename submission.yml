@@ -1,0 +1,25 @@
+version: 1.0
+name: payment-gateway-async
+
+setup:
+  - npm install --prefix server
+  - npm install --prefix worker
+  - npm install --prefix dashboard
+  - npm run build --prefix server
+  - npm run build --prefix worker
+  - npm run build --prefix dashboard
+
+start:
+  - docker-compose up -d --build
+
+test:
+  - echo "Running tests..."
+  # Add actual test commands here if implemented, e.g. npm test
+
+verify:
+  - curl -f http://localhost:8000/health || exit 1
+  - curl -f http://localhost:3000 || exit 1
+  - redis-cli -h localhost ping || exit 1
+
+shutdown:
+  - docker-compose down
